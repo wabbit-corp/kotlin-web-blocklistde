@@ -26,6 +26,7 @@ import one.wabbit.web.common.applyTimeouts
 import one.wabbit.web.common.runWithRetry
 import one.wabbit.web.common.safeBodyPrefix
 import kotlin.coroutines.cancellation.CancellationException
+import kotlin.concurrent.Volatile
 import kotlin.time.Clock
 import kotlin.time.Duration
 import kotlin.time.Duration.Companion.hours
@@ -82,7 +83,7 @@ sealed class BlacklistDeError(message: String, cause: Throwable? = null) : Excep
         })
 
     class Network(val url: String, cause: Throwable) :
-        BlacklistDeError("Network failure talking to $url: ${cause.javaClass.simpleName}: ${cause.message}", cause)
+        BlacklistDeError("Network failure talking to $url: ${cause::class.simpleName}: ${cause.message}", cause)
 }
 
 typealias BlacklistDeRetryPolicy = RetryPolicy<BlacklistDeError>
@@ -261,7 +262,7 @@ class KtorBlacklistDeApi(
             if (t is CancellationException) throw t
 
             // Heuristic: only treat IO / low-level Ktor issues as "Network"
-            if (t is java.io.IOException /* or specific Ktor I/O types */) {
+            if (t is io.ktor.utils.io.errors.IOException) {
                 throw BlacklistDeError.Network(config.dataUrl, t)
             }
 

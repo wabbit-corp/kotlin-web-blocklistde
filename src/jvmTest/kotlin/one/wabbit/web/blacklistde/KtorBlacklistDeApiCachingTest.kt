@@ -1,18 +1,20 @@
-//package one.wabbit.web.blacklistde
+// SPDX-License-Identifier: LicenseRef-Wabbit-Public-Test-License-1.1
+
+// package one.wabbit.web.blacklistde
 //
-//import io.ktor.client.request.HttpRequestData
-//import io.ktor.client.statement.HttpResponseData
-//import io.ktor.client.engine.mock.MockRequestHandleScope
-//import io.ktor.client.engine.mock.respond
-//import io.ktor.http.*
-//import kotlin.test.Test
-//import kotlin.test.assertEquals
-//import kotlin.test.assertFalse
-//import kotlin.test.assertTrue
-//import kotlin.time.Duration.Companion.seconds
-//import kotlin.time.Instant
+// import io.ktor.client.request.HttpRequestData
+// import io.ktor.client.statement.HttpResponseData
+// import io.ktor.client.engine.mock.MockRequestHandleScope
+// import io.ktor.client.engine.mock.respond
+// import io.ktor.http.*
+// import kotlin.test.Test
+// import kotlin.test.assertEquals
+// import kotlin.test.assertFalse
+// import kotlin.test.assertTrue
+// import kotlin.time.Duration.Companion.seconds
+// import kotlin.time.Instant
 //
-//class KtorBlacklistDeApiCachingTest {
+// class KtorBlacklistDeApiCachingTest {
 //
 //    @Test
 //    fun `uses cached data until cachePeriod expires`() = kotlinx.coroutines.test.runTest {
@@ -54,4 +56,4 @@
 //        assertFalse(api.isBlacklisted("9.9.9.9"))
 //        assertEquals(2, calls)
 //    }
-//}
+// }
